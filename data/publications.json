@@ -374,6 +374,24 @@
     "cv_reference": "P10"
   },
   {
+    "id": "colongraph",
+    "title": "Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy",
+    "authors": ["Van Bang Nguyen", "Duc Manh Do", "Xiem HoangVan", "Thanh Nguyen Canh"],
+    "year": 2026,
+    "type": "preprint",
+    "venue": "IEEE Transactions on Medical Imaging (TMI)",
+    "status": "under review",
+    "topics": ["Gaussian splatting", "Computer vision"],
+    "abstract": "",
+    "image": "",
+    "video": "https://pairs-lab.github.io/images/demos/colongraph.mp4",
+    "poster": "https://pairs-lab.github.io/images/demos/colongraph.jpg",
+    "links": {
+      "website": "https://thanhnguyencanh.github.io/colon-graph/",
+      "code": "https://github.com/pairs-lab/colonGS"
+    }
+  },
+  {
     "id": "marco",
     "title": "MARCO: Mission-Aware Runtime Conflict Resolution for Task-Dependent Multi-Robot Systems",
     "authors": ["Thang Tran Viet", "Thanh Nguyen Canh", "Duc Manh Do", "Phuc Dinh Van", "Xiem HoangVan", "Nak Young Chong"],
