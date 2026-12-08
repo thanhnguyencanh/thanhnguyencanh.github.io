@@ -64,7 +64,7 @@ def section_heading(title, link="", label="View all"):
 
 
 def resource_links(paper):
-    labels = {"paper": "Paper", "website": "Project", "code": "Code"}
+    labels = {"paper": "Paper", "website": "Project", "code": "Code", "arxiv": "arXiv"}
     return "".join(f'<a class="resource-link" href="{esc(url)}">{labels.get(key, esc(key.title()))} <span aria-hidden="true">↗</span></a>' for key, url in paper["links"].items() if url)
 
 

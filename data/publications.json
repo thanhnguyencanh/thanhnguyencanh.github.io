@@ -374,6 +374,24 @@
     "cv_reference": "P10"
   },
   {
+    "id": "marco",
+    "title": "MARCO: Mission-Aware Runtime Conflict Resolution for Task-Dependent Multi-Robot Systems",
+    "authors": ["Thang Tran Viet", "Thanh Nguyen Canh", "Duc Manh Do", "Phuc Dinh Van", "Xiem HoangVan", "Nak Young Chong"],
+    "year": 2026,
+    "type": "preprint",
+    "venue": "IEEE Transactions on Automation Science and Engineering (T-ASE)",
+    "status": "under review",
+    "topics": ["Navigation", "Multi-robot"],
+    "abstract": "",
+    "image": "",
+    "video": "https://pairs-lab.github.io/images/demos/marco.mp4",
+    "poster": "https://pairs-lab.github.io/images/demos/marco.jpg",
+    "links": {
+      "website": "https://thanhnguyencanh.github.io/macro/",
+      "code": "https://github.com/pairs-lab/MACRO"
+    }
+  },
+  {
     "id": "usgloc",
     "title": "USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting",
     "authors": ["Thanh Nguyen Canh", "Haolan Zhang", "Xiem HoangVan", "Nak Young Chong"],
@@ -388,6 +406,7 @@
     "poster": "https://pairs-lab.github.io/images/demos/usgloc.jpg",
     "links": {
       "website": "https://thanhnguyencanh.github.io/usgloc/",
+      "arxiv": "https://arxiv.org/abs/2612.01170",
       "code": "https://github.com/pairs-lab/usgloc"
     },
     "cv_reference": "P9"

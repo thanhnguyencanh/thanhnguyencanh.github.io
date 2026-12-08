@@ -404,6 +404,13 @@ window.siteSearch = [
   },
   {
     title:
+      "MARCO: Mission-Aware Runtime Conflict Resolution for Task-Dependent Multi-Robot Systems",
+    category: "Publication",
+    url: "publications/#marco",
+    text: "Thang Tran Viet Thanh Nguyen Canh Duc Manh Do Phuc Dinh Van Xiem HoangVan Nak Young Chong IEEE Transactions on Automation Science and Engineering (T-ASE) 2026 Navigation Multi-robot",
+  },
+  {
+    title:
       "USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting",
     category: "Publication",
     url: "publications/#usgloc",
