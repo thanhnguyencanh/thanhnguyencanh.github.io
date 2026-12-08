@@ -388,6 +388,7 @@
     "poster": "https://pairs-lab.github.io/images/demos/colongraph.jpg",
     "links": {
       "website": "https://thanhnguyencanh.github.io/colon-graph/",
+      "arxiv": "https://arxiv.org/abs/2612.11546",
       "code": "https://github.com/pairs-lab/colonGS"
     }
   },
