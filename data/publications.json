@@ -637,6 +637,7 @@
     "video": "https://pairs-lab.github.io/images/demos/marco.mp4?v=ca0ca729",
     "poster": "https://pairs-lab.github.io/images/demos/marco.jpg?v=bd4cfca3",
     "links": {
+      "arxiv": "https://arxiv.org/abs/2612.12560",
       "code": "https://github.com/pairs-lab/MACRO",
       "website": "https://thanhnguyencanh.github.io/macro/"
     }
