@@ -337,6 +337,242 @@ window.siteSearch = [
     text: "Thanh Nguyen Canh Du Ngoc Trinh Xiem HoangVan Journal of Automation, Mobile Robotics and Intelligent Systems (JAMRIS) 2025 Machine vision Robot calibration Computer vision 3D Object Localization has been emerging recently as one of the challenges of Machine Vision or Robot Vision tasks. In this paper, we proposed a novel method designed for the localization of isometric flat 3D objects, leveraging a blend of deep learning techniques primarily rooted in object detection, postimage processing algorithms, and pose estimation. Our approach involves the strategic application of 3D calibration methods tailored for low-cost industrial robotics systems, requiring only a single 2D image input. Initially, object detection is performed using the You Only Look Once (YOLO) model, followed by segmentation of the object into two distinct parts— the top face and the remainder— using the Mask R-CNN model. Subsequently, the center of the top face serves as the initialization position and a unique combination of postprocessing techniques and a novel calibration algorithm is employed to refine the object’s position. Experimental results demonstrate a notable reduction in localization error by 87.65% when compared to existing methodologies.",
   },
   {
+    title: "Con-DSO: Learning Short-Horizon Consistency Priors for RGB-D Direct Sparse Odometry",
+    category: "Publication",
+    url: "publications/#con-dso",
+    text: "Haolan Zhang Thanh Nguyen Canh C. Li Z. Gao X. Jiang Nak Young Chong IEEE Transactions on Multimedia 2026 SLAM Computer vision RGB-D direct visual odometry (VO) benefits from metric depth measurements but often degrades in the presence of dynamic objects, occlusions, illumination changes, and unreliable depth, which violate the photometric and geometric consistency assumptions of direct alignment. We propose Con-DSO, a consistency-aware RGB-D direct sparse odometry framework that addresses these challenges through a unified learned uncertainty model. A dual-branch consistency network is trained on adjacent RGB-D frame pairs using flow-guided photometric errors and projective depth-consistency errors to predict pixel-level photometric and geometric uncertainty. The predicted uncertainty is first converted into pairwise quality to guide support-pixel selection and is then fused across adjacent frame pairs to form a host-side quality prior for keyframe-based tracking. To account for the different roles of photometric and depth information in direct RGB-D optimization, the quality prior is incorporated through a decoupled photometric-geometric weighting scheme, with the geometric weight applied only to the translational component of pose estimation. Experiments on five public RGB-D benchmarks demonstrate consistent improvements over direct RGB-D odometry baselines, achieving more than 20\\% reduction in absolute trajectory error on ICL-NUIM and approximately 50\\% to 80\\% reductions on RGB-D Scenes V2, TUM/BONN, and OpenLORIS. These results demonstrate that learned consistency-aware uncertainty can substantially improve the robustness of RGB-D direct visual odometry in challenging environments.",
+  },
+  {
+    title:
+      "Monocular vSLAM for Colonoscopy: Recent Advances, Benchmarking, and Future Perspectives",
+    category: "Publication",
+    url: "publications/#monocular-vslam-colonoscopy-survey",
+    text: "Duc Manh Do Van Bang Nguyen Thanh Nguyen Canh Mai Thanh Thai Xiem HoangVan Robotics and Autonomous Systems 2026 SLAM Computer vision Survey Colonoscopy is the gold standard for colorectal cancer screening, yet its limited field of view constrains spatial awareness, mucosal coverage assessment, and reliable lesion localization. Monocular visual simultaneous localization and mapping (vSLAM) has emerged as a promising approach for reconstructing three-dimensional (3D) colonic anatomy and estimating endoscope motion from standard colonoscopic video without additional sensing hardware. However, the colonoscopic environment poses substantial challenges, including weak and repetitive texture, specular reflections, illumination variability, and tissue deformation. This survey provides a comprehensive review of monocular vSLAM for colonoscopy, tracing its evolution from classical feature-based and direct methods to learning-based approaches, neural scene representations, and deformation-aware formulations. We summarize representative systems, publicly available datasets, evaluation protocols, and emerging clinical applications, while critically analyzing how existing methods address the unique constraints of colonoscopic imaging. Furthermore, we present a unified benchmarking study of representative monocular vSLAM approaches on the C3VDv1 dataset, enabling direct comparison of localization accuracy and reconstruction quality under a standardized evaluation framework. Finally, we discuss key open challenges, including dataset realism, standardized benchmarking, uncertainty-aware depth estimation, non-rigid reconstruction, semantic integration, and clinical validation, and outline future research directions toward robust, accurate, and clinically deployable monocular vSLAM systems for colonoscopy.",
+  },
+  {
+    title:
+      "Collaborative SLAM in the Era of 3D Gaussian Splatting: Architectures, Methods, and Future Directions",
+    category: "Publication",
+    url: "publications/#collaborative-gaussian-splatting-slam-survey",
+    text: "Phuc Nguyen Xuan Thanh Nguyen Canh Huu-Hung Nguyen Nak Young Chong Xiem HoangVan International Journal of Intelligent Robotics and Applications (IJIRA) 2026 SLAM Gaussian splatting Survey Multi-robot Simultaneous Localization and Mapping (SLAM) demands scene representations that are simultaneously real-time, high-fidelity, and fusable across agents. Neither sparse feature maps nor neural implicit fields fully satisfy these three requirements. 3D Gaussian Splatting (3DGS) renders explicit Gaussian primitives through differentiable rasterization, offering both speed and photorealism. However, its dense, continuously optimized submaps strain communication budgets and require radiometric and geometric consistency across agents. This survey reviews Collaborative Gaussian Splatting SLAM (CoGS-SLAM), an emerging class of systems that build a shared Gaussian world model across robot teams. We propose an architecture-based taxonomy that contrasts centralized designs, which still dominate due to the computational and synchronization demands of 3DGS, with nascent distributed alternatives. We then provide a problem-oriented analysis of four core challenges: inter-agent correspondence and association, multi-agent registration and alignment, multi-agent consistency maintenance, and communication-efficient collaboration. Beyond individual systems, we identify cross-cutting design patterns, ranging from shared semantic representations to hierarchical scene organization and asynchronous fusion. We further review benchmark datasets and evaluation metrics, and compare representative systems in terms of tracking accuracy, rendering and map-fusion quality, and communication cost and scalability. This comparison highlights how submap-level optimization and consensus-based pose estimation underpin recent performance gains. Finally, we outline open challenges, including information-aware Gaussian sharing beyond compression, lifelong collaborative mapping, semantic and instance-level understanding, multi-modal fusion across heterogeneous robot teams, and Sim2Real robustness. This survey offers newcomers a structured map of the field and provides system designers with concrete criteria for selecting architectures, representations, and communication strategies.",
+  },
+  {
+    title:
+      "BPDA-GMM: Bayesian Probabilistic Data Association via Gaussian Mixture Models for Semantic SLAM",
+    category: "Publication",
+    url: "publications/#bayesian-probabilistic-data-association",
+    text: "Thanh Nguyen Canh Haolan Zhang Antonio Sgorbissa Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Probabilistic learning Probabilistic data association (PDA) improves semantic SLAM under perceptual aliasing. However, existing formulations birth new landmarks from hand-tuned null weights or fixed gates, and they either freeze association weights at observation time or recompute them as the map grows. Accumulated association evidence is therefore not carried forward. To address these limitations, we propose BPDA-GMM, an online Bayesian PDA framework for semantic SLAM with a growing object map. BPDA-GMM formulates association as a Chinese Restaurant Process (CRP)-weighted Gaussian mixture posterior over existing landmarks and a new-landmark hypothesis. The CRP prior accumulates association evidence in O(1) counts and calibrates landmark birth to the scene. A semantic-geometric likelihood gates candidates, and ambiguity-triggered tempering sharpens the posterior only when no dominant hypothesis exists. The soft posterior updates semantic Gaussian landmarks in the front-end, and mature dominant components become decoupled max-mixture factors in the back-end. Experiments in simulation and on real indoor and outdoor datasets show that BPDA-GMM reduces duplicate landmarks and improves trajectory accuracy, semantic map quality, and robustness to perceptual aliasing and classifier errors.",
+  },
+  {
+    title:
+      "E2DSR: Edge-Enhanced Representation for Deep Super-Resolution in Machine Vision Applications",
+    category: "Publication",
+    url: "publications/#e2dsr",
+    text: "Xiem HoangVan Long Luong Hai Thanh Nguyen Canh REV Journal on Electronics and Communications 2025 Computer vision Machine vision Super-resolution While deep-based super-resolution (SR) has achieved remarkable progress, state-of-the-art models such as EDSR often rely solely on pixel-level information, resulting in overly smooth outputs that often fail to reconstruct the fine-grained edge details essential for downstream machine vision tasks. To address this challenge, we propose the Edge-Enhanced Deep Super-Resolution (E2DSR) model, a task-aware framework that leverages explicit edge guidance to enhance the reconstruction process with high-frequency edge information. E2DSR integrates a novel Edge Feature Enhancement (EFE) Block into a deep residual architecture, which learns to extract and fuse salient edge features from the low-resolution input. We demonstrate the effectiveness of our approach within a gesture recognition, where E2DSR significantly enhances input quality for a state-of-the-art YOLOv10 detector. Experimental results show that our method substantially outperforms the original EDSR and other approaches, increasing the mean average precision (mAP) from 0.776 to 0.822 on average across four representative gesture action types. Our work demonstrates that explicit edge guidance is a crucial component for developing super-resolution models that excel in practical machine vision applications.",
+  },
+  {
+    title:
+      "Semantic Visual Simultaneous Localization and Mapping: A survey on state of the art, challenges, and future directions",
+    category: "Publication",
+    url: "publications/#semantic-visual-slam-survey",
+    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong Robotics and Autonomous Systems 2026 SLAM Semantic SLAM Survey Semantic Visual Simultaneous Localization and Mapping (Semantic vSLAM) is a critical area of research in robotics and computer vision, focusing on the simultaneous localization of robotic systems and the association of semantic information to construct the most accurate and comprehensive model of the surrounding environment. Since the first foundational work on Semantic vSLAM appeared more than two decades ago, the field has attracted increasing attention across various scientific communities. Despite its significance, the field lacks comprehensive surveys encompassing recent advances and persistent challenges. In response, this study provides a thorough examination of the state-of-the-art of Semantic vSLAM techniques, with the aim of illuminating current trends and key obstacles. Beginning with an in-depth exploration of the evolution of visual SLAM, this study outlines its strengths and unique characteristics while also critically assessing previous survey literature. Subsequently, a unified problem formulation and evaluation of the modular solution framework is proposed, which decomposes the problem into discrete stages, including visual localization, semantic feature extraction, mapping, data association, and loop closure optimization. Moreover, this study investigates alternative methodologies such as deep learning and the utilization of large language models, alongside a review of relevant research about contemporary SLAM datasets. Concluding with a discussion on potential future research directions, this study serves as a comprehensive resource for researchers seeking to navigate the complex landscape of Semantic vSLAM.",
+  },
+  {
+    title: "SR-SLAM: Scene reliability-based RGB-D SLAM in diverse environments",
+    category: "Publication",
+    url: "publications/#sr-slam",
+    text: "Haolan Zhang Chenghao Li Thanh Nguyen Canh Lijun Wang Nak Young Chong Robotics and Autonomous Systems 2026 SLAM Computer vision Visual simultaneous localization and mapping (SLAM) plays a critical role in autonomous robotic systems, especially where accurate and reliable measurements are essential for navigation and sensing. In feature-based SLAM, the quantity and quality of extracted features significantly influence system performance. Due to the variations in feature quantity and quality across diverse environments, current approaches face two major challenges: (1) limited adaptability in dynamic feature culling and pose estimation, and (2) insufficient environmental awareness in assessment and optimization strategies. To address these issues, we propose SR-SLAM, a scene reliability-based framework that enhances feature-based SLAM through environment-aware processing. Our method introduces a unified scene reliability assessment mechanism that incorporates multiple metrics and historical observations to guide system behavior. Based on this assessment, we develop: (i) adaptive dynamic region selection with flexible geometric constraints, (ii) depth-assisted self-adjusting clustering for efficient dynamic feature removal in high-dimensional settings, and (iii) reliability-aware pose refinement that dynamically integrates direct methods when features are insufficient. Furthermore, we propose (iv) reliability-based keyframe selection and a weighted optimization scheme to reduce computational overhead while improving estimation accuracy. Extensive experiments on public datasets and real-world scenarios show that SR-SLAM outperforms state-of-the-art dynamic SLAM methods, achieving up to 90% improvement in accuracy and robustness across diverse environments. These improvements directly contribute to enhanced measurement precision and reliability in autonomous robotic sensing systems.",
+  },
+  {
+    title:
+      "Decoupled Object-Centric Video Understanding for Generating Robotic Manipulation Commands",
+    category: "Publication",
+    url: "publications/#decoupled-object-centric-video-understanding",
+    text: "Thanh Nguyen Canh Tuan Thanh Tran Haolan Zhang Z. Gao Xiem HoangVan Nak Young Chong International Conference on Control, Automation and Systems (ICCAS) 2026 Robot learning Computer vision Manipulation Translating video demonstrations into executable robot commands remains challenging because existing methods often fail to identify which objects are functionally involved in the demonstrated action. As a result, they may generate commands that are linguistically plausible but operationally ambiguous. We propose an object-centric video understanding framework that decouples action recognition from object identification to generate precise, grammar-free manipulation commands. Our approach integrates Temporal Shift Modules (TSM) for efficient spatio-temporal action classification with a novel Object Selection algorithm that identifies task-relevant objects through trajectory-based role classification, blur detection, and overlap minimization. The selected objects are then processed by Vision-Language Models (VLMs) for robust category recognition and zero-shot generalization. Evaluated on a modified Something-Something V2 dataset, our method achieves 86.79% action classification accuracy and BLEU-4 scores of 0.337 on standard objects and 0.261 on novel objects. These results improve over the strongest task-specific baseline by 80.2% and 143.9%, respectively. Larger gains are observed in METEOR and CIDEr, reaching 157.9% and 171.7% on novel objects. Across all semantic metrics, our approach consistently outperforms task-specific methods and remains competitive with, or surpasses, large general-purpose VLMs while retaining a modular, object-centric design.",
+  },
+  {
+    title:
+      "OWaveSync: Constrained Wavefront Optimization for Synchronized Co-Speech Gestures in Humanoid Robots",
+    category: "Publication",
+    url: "publications/#owavesync",
+    text: "Thanh Nguyen Canh Thang Tran Viet G. H. Uong P. V. Dinh T. V. T. Nguyen Xiem HoangVan Nak Young Chong International Conference on Control, Automation and Systems (ICCAS) 2026 Human–robot interaction Humanoid robotics Expressive co-speech gestures are crucial for natural human–robot interaction, yet generating them on physical humanoid robots remains challenging because, unlike virtual avatars, robots must synchronize gestures with speech under strict kinematic and actuator constraints. We present WaveSync, a hybrid framework in which a Large Language Model decomposes dialogue responses into structured semantic schemas and assigns per-word importance weights, forming a continuous Semantic Importance Wave. Gesture trajectories are shaped through Dynamic Movement Primitives to ensure kinematic feasibility while enhancing expressiveness. A Wavefront Optimization stage aligns gesture stroke peaks with speech emphasis peaks and resolves residual temporal conflicts through gesture-duration compression and forward propagation. Experimental evaluation across five dialogue scenarios demonstrates effective gesture–speech alignment and favorable performance in both objective and subjective evaluations. The results further show that the key components of WaveSync contribute to producing gestures that are expressive, semantically grounded, and kinematically feasible. The code, resources, and videos are available at WaveSync.",
+  },
+  {
+    title: "OSDAG: Online Scheduling for Efficient Multi-Robot Collaboration",
+    category: "Publication",
+    url: "publications/#osdag",
+    text: "Thanh Nguyen Canh Thang Tran Viet P. V. Dinh Xiem HoangVan Nak Young Chong International Conference on Control, Automation and Systems (ICCAS) 2026 Robot learning Multi-robot collaboration Coordinating heterogeneous multi-robot systems (MRS) for complex, long-horizon tasks requires both flexible high-level reasoning and efficient execution-time scheduling. Existing LLM-based approaches struggle to balance reasoning efficiency and execution flexibility. Flat sequential plans are efficient to generate but overlook parallel execution opportunities, while repeated LLM reasoning introduces high latency, and offline schedules may unnecessarily keep robots idle due to fixed execution orders. This paper presents OSDAG, a novel framework that resolves this trade-off by employing a Directed Acyclic Graph (DAG) as the central representation for multi-robot coordination, coupled with constraint-aware online scheduling. The LLM is typically invoked once as a semantic parser that decomposes a natural-language instruction into a dependency-annotated task graph encoding precedence relations, together with robot capability and resource-feasibility constraints. A lightweight online scheduler then dynamically dispatches dependency-ready tasks to their assigned robots as soon as they become idle, exposing available parallelism while preserving correctness. Experiments across five benchmark scenarios demonstrate that OSDAG achieves 5 − 15× faster reasoning time than dialogue-based methods, reduces makespan by up to 38% over sequential baselines, and maintains competitive success rates. [...]",
+  },
+  {
+    title:
+      "Hybrid TD3: Overestimation Bias Analysis and Stable Policy Optimization for Hybrid Action Space",
+    category: "Publication",
+    url: "publications/#hybrid-td3",
+    text: "Tuan Thanh Tran Thanh Nguyen Canh Nak Young Chong Xiem HoangVan IEEE International Conference on Automation Science and Engineering (CASE) 2026 Robot learning Reinforcement learning Reinforcement learning in discrete-continuous hybrid action spaces presents fundamental challenges for robotic manipulation, where high-level task decisions and low-level joint-space execution must be jointly optimized. Existing approaches either discretize continuous components or relax discrete choices into continuous approximations, which suffer from scalability limitations and training instability in high-dimensional action spaces and under domain randomization. In this paper, we propose Hybrid TD3, an extension of Twin Delayed Deep Deterministic Policy Gradient (TD3) that natively handles parameterized hybrid action spaces in a principled manner. We conduct a rigorous theoretical analysis of overestimation bias in hybrid action settings, deriving formal bounds under twin-critic architectures and establishing a complete bias ordering across five algorithmic variants under synchronized Gaussian error assumptions. Building on this analysis, we introduce a weighted clipped Q-learning target that marginalizes over the discrete action distribution, achieving equivalent bias reduction to standard clipped minimization while improving policy smoothness. Experimental results demonstrate that Hybrid TD3 achieves superior training stability and competitive performance against state-of-the-art hybrid action baselines.",
+  },
+  {
+    title:
+      "IL-SLAM: Intelligent Line-assisted SLAM Based on Feature Awareness for Dynamic Environments",
+    category: "Publication",
+    url: "publications/#il-slam",
+    text: "Haolan Zhang Thanh Nguyen Canh Chenghao Li Ruidong Yang Yonghoon Ji Nak Young Chong International Conference on Robotic Computing and Communication (RoboticCC) 2025 SLAM Computer vision Visual Simultaneous Localization and Mapping (SLAM) plays a crucial role in autonomous systems. Traditional SLAM methods, based on static environment assumptions, struggle to handle complex dynamic environments. Recent dynamic SLAM systems employ geometric constraints and deep learning to remove dynamic features, yet this creates a new challenge: insufficient remaining point features for subsequent SLAM processes. Existing solutions address this by continuously introducing additional line and plane features to supplement point features, achieving robust tracking and pose estimation. However, current methods continuously introduce additional features regardless of necessity, causing two problems: unnecessary computational overhead and potential performance degradation from accumulated low-quality additional features and noise. To address these issues, this paper proposes a feature-aware mechanism that evaluates whether current features are adequate to determine if line feature support should be activated. This decision mechanism enables the system to introduce line features only when necessary, significantly reducing computational complexity of additional features while minimizing the introduction of low-quality features and noise. In subsequent processing, the introduced line features assist in obtaining better initial camera poses through tracking, local mapping, and loop closure, but are excluded from global optimization to avoid potential negative impacts from low-quality additional features in long-term process. Extensive experiments on TUM datasets demonstrate substantial improvements in both ATE and RPE metrics compared to ORB-SLAM3 baseline and superior performance over other dynamic SLAM and multi-feature methods.",
+  },
+  {
+    title: "Development of a Humanoid Robot Prototype for Multimodal Human-Robot Interaction",
+    category: "Publication",
+    url: "publications/#humanoid-gesture-voice-interaction",
+    text: "Thang Tran Viet Phuc Dinh Van Huy Uong Gia Son Tran Duc Thanh Nguyen Canh Xiem HoangVan RIVF International Conference on Computing and Communication Technologies (RIVF) 2025 Human–robot interaction Humanoid robotics Human-robot interaction (HRI) enables intuitive and intelligent collaboration between humans and robots in real-world environments. This paper introduces a humanoid robot prototype designed as a flexible testbed for developing and integrating artificial intelligence (AI) modules in HRI tasks. The system features a 12 degree-of-freedom (DOF) dual-arm mechanism and a 2 DOFs head with an expressive LCD screen to express facial emotions. All hardware components are controlled by a custom-designed controller board with real-time AI processing supported by an onboard Jetson module. The system incorporates three AI modules: (1) gesture recognition using MediaPipe Pose and an LSTM classifier, (2) object detection with YOLO and 3D localization, and (3) voice-command processing through speech recognition and large language model (LLM)-based semantic parsing. The platform is validated through experiments on positioning accuracy, with results showing average manipulation errors of approximately 1.83 cm. To demonstrate its versatility, experimental results show over 90% task accuracy, with gesture recognition reaching 96%, speech recognition reaching 92%. The results confirm the effectiveness of the proposed system as a reproducible and accessible humanoid platform for research and prototyping in HRI.",
+  },
+  {
+    title:
+      "Refined 3D Object Localization with Monocular Camera using Depth Estimation and Geometric Refinement",
+    category: "Publication",
+    url: "publications/#refined-monocular-3d-localization",
+    text: "Thanh Nguyen Canh Quang Minh Trinh Thai-Viet Dang Phan Xuan Tan Xiem HoangVan International Conference on Interactive Collaborative Robotics (ICR) 2025 Computer vision Robot calibration Accurate 3D object localization is a fundamental requirement for applications in industrial robotics, augmented reality, and autonomous navigation. While traditional multi-view systems are precise, their hardware complexity and cost limit widespread adoption. Monocular vision offers a cost-effective alternative but struggles with the inherent challenge of inferring depth from a 2D image, often leading to significant localization errors. This paper presents a novel methodology that overcomes these limitations, achieving high-precision 3D localization using only a single camera. Our proposed framework integrates three synergistic stages. First, a camera calibration process using a checkerboard pattern corrects lens distortion and establishes a real-world metric coordinate system. Second, we employ the YOLOv8 model for real-time 2D object detection and the ZoeDepth network to generate a dense depth map from the monocular input. To mitigate spatial inaccuracies that arise when objects are positioned off-center, we introduce a geometric object position refinement technique. This method adjusts the object’s center based on its projected image coordinates and depth information. Experimental results demonstrate the superiority of our approach, which achieves an average position error of just 4.6mm. This represents a significant 59.29% improvement in localization accuracy compared to using the standalone YOLOv8 detector, showcasing our method’s effectiveness for robust 3D localization.",
+  },
+  {
+    title: "Efficient Human-Robot Interaction via Deep Perception and flexible Motion Planning",
+    category: "Publication",
+    url: "publications/#efficient-human-robot-interaction",
+    text: "Thanh Nguyen Canh Thang Tran Viet Son Tran Duc Huong Nguyen The Trang Huyen Dao Viet-Ha Nguyen Xiem HoangVan International Conference on Interactive Collaborative Robotics (ICR) 2025 Human–robot interaction Navigation Computer vision Human-Robot Interaction (HRI) is an emergent field propelled by advancements in artificial intelligence, yet achieving seamless human understanding and responsive robot control remains a significant challenge. This paper introduces an efficient, integrated HRI system for a custom-built dual-arm robot, presenting two primary contributions. First, we propose a sophisticated perception system that leverages deep learning to interpret human states. This system employs a Multi-task Cascaded Convolutional Neural Network (MTCNN) for robust face detection, a Deep Convolutional Neural Network (DCNN) for recognizing emotions, and a Long Short-Term Memory (LSTM) network to identify dynamic gestures from image sequences. Second, we detail a flexible dual-arm robot control system built on the Robot Operating System (ROS). This control system utilizes the Rapidly-exploring Random Tree (RRT) algorithm for efficient path planning, enabling the robot to translate recognized human cues into corresponding actions. Comprehensive evaluations on benchmarks, including the WIDER FACE and FER2013 datasets, validate the perception models. The proposed system was validated through both simulation and physical experiments, demonstrating high accuracy in perception and control. The results highlight the framework’s effectiveness in creating fluid and responsive interactions for complex HRI scenarios.",
+  },
+  {
+    title: "Adaptive Prior Scene-Object SLAM for Dynamic Environments",
+    category: "Publication",
+    url: "publications/#adaptive-prior-scene-object-slam",
+    text: "Haolan Zhang Thanh Nguyen Canh Chenghao Li Nak Young Chong IEEE International Conference on Real-time Computing and Robotics (RCAR) 2025 SLAM Semantic SLAM Visual Simultaneous Localization and Mapping (SLAM) plays a vital role in real-time localization for autonomous systems. However, traditional SLAM methods, which assume a static environment, often suffer from significant localization drift in dynamic scenarios. While recent advancements have improved SLAM performance in such environments, these systems still struggle with localization drift, particularly due to abrupt viewpoint changes and poorly characterized moving objects. In this paper, we propose a novel scene-object-based reliability assessment framework that comprehensively evaluates SLAM stability through both current frame quality metrics and scene changes relative to reliable reference frames. Furthermore, to tackle the lack of error correction mechanisms in existing systems when pose estimation becomes unreliable, we employ a pose refinement strategy that leverages information from reliable frames to optimize camera pose estimation, effectively mitigating the adverse effects of dynamic interference. Extensive experiments on the TUM RGB-D datasets demonstrate that our approach achieves substantial improvements in localization accuracy and system robustness under challenging dynamic scenarios.",
+  },
+  {
+    title: "Context-aware LLM-based Human-Robot Interaction",
+    category: "Publication",
+    url: "publications/#context-aware-llm-human-robot-interaction",
+    text: "Thanh Nguyen Canh Kien HoangVan Xiem HoangVan International Conference on Intelligent Systems & Networks (ICISN) 2025 Human–robot interaction Robot learning In this work, we propose an effective context-aware framework for human-robot interaction (HRI) that uses large language models (LLM) and state-of-the-art object detection techniques. Our approach integrates ChatGPT as the LLM for interpreting task instructions and generating context-aware responses, while YOLOv8 is employed for robust object detection in dynamic environments. The proposed system interprets spoken task requirements, extracts contextual information, and engages with a dual-arm service robotic system for real-time task execution. We present a comprehensive evaluation of our method, demonstrating significant improvements in task understanding, response accuracy, and adaptability in various interactive scenarios. Experimental results validate the efficacy of our approach in enhancing HRI.",
+  },
+  {
+    title:
+      "Underwater Image Enhancement for Depth Estimation via Various Image Processing Techniques",
+    category: "Publication",
+    url: "publications/#underwater-image-enhancement",
+    text: "Thanh Nguyen Canh M. DoNgoc T. N. Quang H. B. Thanh Xiem HoangVan International Conference on System Science and Engineering (ICSSE) 2024 Computer vision Image enhancement Depth estimation is crucial for autonomous underwater vehicles (AUVs) to navigate effectively and understand their surroundings. While deep neural networks offer promising solutions for depth estimation, their efficacy in challenging underwater environments—characterized by low light conditions and noise—is limited. To address this challenge, this paper proposes a method to enhance underwater image quality, thereby bolstering the accuracy of depth estimation. The approach involves preprocessing underwater images using color compensation and light balancing techniques, alongside contrast and sharpness enhancements. Subsequently, depth estimation is performed utilizing the Udepth model on the enhanced images. The efficacy and accuracy of the proposed method are evaluated and presented, demonstrating its potential to enhance depth image quality for underwater robotics applications.",
+  },
+  {
+    title: "Fusion LiDAR-Inertial-Encoder data for High-Accuracy SLAM",
+    category: "Publication",
+    url: "publications/#fusion-lidar-inertial-encoder",
+    text: "Manh Do Duc Thanh Nguyen Canh Minh DoNgoc Xiem HoangVan International Conference on Mechatronic, Automobile, and Environment Engineering (ICMAEE) 2024 SLAM Sensor fusion Navigation In the realm of robotics, achieving simultaneous localization and mapping (SLAM) is paramount for autonomous navigation, especially in challenging environments like texture-less structures. This paper proposed a factor-graph-based model that tightly integrates IMU and encoder sensors to enhance positioning in such environments. The system operates by meticulously evaluating the data from each sensor. Based on these evaluations, weights are dynamically adjusted to prioritize the more reliable source of information at any given moment. The robot's state is initialized using IMU data, while the encoder aids motion estimation in long corridors. Discrepancies between the two states are used to correct IMU drift. The effectiveness of this method is demonstrably validated through experimentation. Compared to Karto SLAM, a widely used SLAM algorithm, this approach achieves an improvement of 26.98% in rotation angle error and 67.68% reduction in position error. These results convincingly demonstrate the method's superior accuracy and robustness in texture-less environments.",
+  },
+  {
+    title:
+      "Machine Learning-Based Malicious Vehicle Detection for Security Threats and Attacks in Vehicle Ad-hoc Network (VANET) Communications",
+    category: "Publication",
+    url: "publications/#malicious-vehicle-detection",
+    text: "Thanh Nguyen Canh Xiem HoangVan IEEE International Conference on Research, Innovation and Vision for the Future (RIVF) 2023 Machine learning Security With the rapid growth of Vehicle Ad-hoc Network (VANET) as a promising technology for efficient and reliable communication among vehicles and infrastructure, the security and integrity of VANET communications has become a critical concern. One of the significant threats to VANET is the presence of blackhole attacks, where malicious nodes disrupt the network's functionality and compromise data confidentiality, integrity, and availability. In this paper, we propose a machine learning-based approach for blackhole detection in VANET. To achieve this task, we first create a comprehensive dataset comprising normal and malicious traffic flows. Afterward, we study and define a promising set of features to discriminate the blackhole attacks. Finally, we evaluate various machine learning algorithms, including Gradient Boosting, Random Forest, Support Vector Machines, k-Nearest Neighbors, Gaussian Naive Bayes, and Logistic Regression. Experimental results demonstrate the effectiveness of these algorithms in distinguishing between normal and malicious nodes. Our findings also highlight the potential of machine learning based approach in enhancing the security of VANET by detecting and mitigating blackhole attacks.",
+  },
+  {
+    title:
+      "Toward Probabilistically Consistent Visual-Inertial SLAM with Learned Feature Uncertainty and Metric Depth Priors",
+    category: "Publication",
+    url: "publications/#uc-slam",
+    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Transactions on Robotics (T-RO) 2026 SLAM Sensor fusion Uncertainty Keyframe visual-inertial SLAM weights every feature by a content-blind covariance, commits its initialization on a timer, and takes metric scale from excitation alone. UC-SLAM, built on ORB-SLAM3, tests a replacement for each under a registered protocol. Foundation-model metric depth enters through a log-depth factor with a per-keyframe log-scale chain designed to absorb the network's scene-dependent bias. Among the systems rerun on EuRoC and TUM-VI, UC-SLAM has the lowest monocular-inertial mean error in all five environments, with three changes adopted after the benchmark by a registered test. One caps a scale refinement of ORB-SLAM3, whose rows run without it. The magistrale lead rests on one sequence. The same depth fed to ORB-SLAM3 as RGB-D is worse on every EuRoC sequence. On OpenLORIS-Scene, a ground robot added later, UC-SLAM passes 20 of 200 runs and VINS-Fusion 120. A learned anisotropic feature covariance and an initializer that commits on marginal uncertainty gave no gain and were dropped. Neither ORB-SLAM3 nor UC-SLAM reports a consistent posterior, and the Vicon reference is too coarse for the test. The code is available at https://anonymous.4open.science/r/uc-slam/.",
+  },
+  {
+    title: "Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy",
+    category: "Publication",
+    url: "publications/#colongraph",
+    text: "Van Bang Nguyen Duc Manh Do Xiem HoangVan Thanh Nguyen Canh IEEE Transactions on Medical Imaging (TMI) 2026 Gaussian splatting Computer vision Dynamic three-dimensional (3D) reconstruction from colonoscopy video can support mucosal coverage assessment, retrospective review, and navigation. This is difficult because the wall deforms and folds within a narrow lumen. Existing dynamic 3D Gaussian Splatting methods predict deformation per Gaussian and regularize it over Euclidean neighborhoods, which is costly and couples opposite walls. We present ColonGraph, a dynamic Gaussian Splatting method that shares tissue motion along the colon surface through a sparse deformation graph. It links Gaussians by surface orientation and shared node support and lifts these links to a geodesic control-node graph. A shared network predicts motion at these nodes, message passing coordinates them, and learned blending transfers it to the Gaussians. Adaptive local nodes and bounded residuals recover fine deformation, and a time-conditioned appearance branch absorbs moving-light color changes. On DynamicColon, C3VDv2, and EndoMapper, ColonGraph achieved the highest peak signal-to-noise ratio and structural similarity and reduced the DynamicColon Chamfer distance by 76% relative to ColonSplat, the strongest baseline. It also trained in less than half the time of ColonSplat, rendered at 72 frames per second on average, and used 1.76 GiB of peak training memory. These results show that sharing motion through a sparse surface-aware graph can improve rendering and geometric accuracy without the cost of per-Gaussian deformation fields. The code and video are available at https://github.com/pairs-lab/colonGS.",
+  },
+  {
+    title:
+      "MARCO: Mission-Aware Runtime Conflict Resolution for Task-Dependent Multi-Robot Systems",
+    category: "Publication",
+    url: "publications/#marco",
+    text: "Thang Tran Viet Thanh Nguyen Canh Duc Manh Do Phuc Dinh Van Xiem HoangVan Nak Young Chong IEEE Transactions on Automation Science and Engineering (T-ASE) 2026 Multi-robot collaboration Navigation Agentic robotics Multi-robot systems executing task-dependent missions in constrained environments frequently encounter motion conflicts at shared resources such as aisles, intersections, and doorways. While existing online conflict-resolution methods rely on local priorities or path-level costs, they often overlook the mission-level impact of delays propagated through task dependencies. Conversely, online task-motion replanning is computationally expensive. This article presents MARCO, a mission-aware conflict-resolution framework that evaluates alternative resolutions according to their effect on the remaining mission makespan. MARCO combines an offline chain-based branch-and-bound assignment (Chain-BnB) with an online conflict-resolution method, Multi-branch Disjunctive Graph Search (MDGS). MDGS models candidate actions, including waiting, rerouting, and coordinated multi-robot clearance maneuvers, as branches of an execution graph that captures both robot motion and remaining task dependencies. It then selects the action with the smallest predicted makespan. Under an event-triggered execution scheme, committed decisions remain free of collisions and circular waits despite execution delays. Simulation results show that MARCO consistently completes all tested missions and reduces makespan by up to 11.0% compared with representative local decision rules. Experiments in AI2-THOR and on physical robots further demonstrate the practicality of the proposed framework. These results show that mission-aware conflict resolution can substantially improve mission efficiency without the computational cost of repeated task-motion replanning.",
+  },
+  {
+    title:
+      "USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting",
+    category: "Publication",
+    url: "publications/#usgloc",
+    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Gaussian splatting Computer vision Visual localization should estimate both camera pose and its uncertainty to enable principled fusion in Bayesian state estimators. Recent semantic 3D Gaussian Splatting (3DGS) localizers achieve high accuracy but return only point estimates, while uncertainty-aware mapping approaches quantify map reliability without performing localization. We present USGLoc, an evidential visual localizer that propagates map uncertainty throughout the localization pipeline and into the final pose estimate. USGLoc represents the environment with an evidential semantic Gaussian map, where each Gaussian stores a Dempster-Shafer belief over open-vocabulary semantics together with an explicit vacuity mass encoding epistemic uncertainty. Query observations are embedded in the same evidential space. Vacuity guides 2D-3D semantic matching, transforming retrieval ambiguity into multiple pose hypotheses, and further regulates correspondence selection and rendering residuals during pose refinement. A tempered Laplace approximation estimates the covariance of each refined hypothesis, producing a Gaussian-mixture posterior on SE(3) that is reduced to a single Gaussian for downstream filtering. Without an external pose prior, USGLoc achieves average localization errors of 0.83 cm/0.26° on 7Scenes and 0.62 cm/0.26° on 12Scenes. On the most confident queries in 7Scenes, USGLoc attains 0.30 cm positional error, outperforming a strong scene-coordinate baseline ranked by PnP covariance (0.46 cm). These results demonstrate that leveraging semantic map uncertainty improves both localization accuracy and pose uncertainty estimation.",
+  },
+  {
+    title: "Uncertainty-Aware Open-Vocabulary Gaussian Splatting for Changing Scenes",
+    category: "Publication",
+    url: "publications/#uags",
+    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Gaussian splatting A robot that reuses a semantic map must know how much evidence supports each part of it and when this evidence is out of date. We present a probabilistic open-vocabulary field for 3D Gaussian Splatting that addresses both. Each Gaussian holds a von Mises-Fisher posterior over the direction of its vision-language feature, and each keyframe counts as at most one observation. The sufficient statistics give two uncertainties: an epistemic one, the weighted number of views, and an aleatoric one, the agreement of the views, which does not shrink when evidence is scarce. A feature residual detects change, with a label-free threshold from the map's own mapping pass. A flagged Gaussian is reset and rejoins the robust map only once its observed depth matches its position. With few views, the epistemic uncertainty ranks the errors that more views fix (6/6 Replica test scenes); with many views, the aleatoric one ranks the errors that remain (6/6 Replica, 8/8 ScanNet). On ten real scenes in which an object was removed, the reset lowers the share of the object's former pixels that still answer its class from 34% (averaging) to 21%. The field matches averaging the same features, is better calibrated than trained maps, and builds its semantic layer two orders of magnitude faster. As a ranker of stale Gaussians, our field read over the whole update matches the strongest baseline (AP 64.6 vs 64.7) but trails it when both are fused with depth (81.0 vs 84.9).",
+  },
+  {
+    title:
+      "Which Objects Stay? Learning Hierarchical Persistence Beliefs for Lifelong Open-Vocabulary Object Maps",
+    category: "Publication",
+    url: "publications/#hiper",
+    text: "Thanh Nguyen Canh Haolan Zhang Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Lifelong SLAM Lifelong object maps must estimate whether an object remains at its previously observed location after it leaves view. Existing persistence filters rely on class-based survival priors, making them difficult to apply reliably in open-vocabulary settings. We introduce HiPer, a hierarchical persistence filter that derives persistence beliefs directly from data rather than semantic categories. For a new object, HiPer retrieves visually and geometrically similar training instances and estimates an initial survival rate from their observed histories, without requiring class labels. This estimate initializes a conjugate Beta belief over the object's survival probability, which is updated in closed form using detections and missed observations under Rosen’s persistence-filter framework. When an object is re-identified at a new location, its persistence belief is transferred with the object, enabling the map to learn object-specific mobility over time. Experiments on 120 held-out simulated sequences show that HiPer outperforms all compared methods. Retrieval-based priors outperform CLIP-derived label priors, and object-specific online learning provides further gains. Results on 47 held-out 3RScan environments demonstrate that the proposed retrieval-based prior also outperforms state-of-the-art baselines in real-world settings.",
+  },
+  {
+    title: "From Semantic to Affordances: Hierarchical Evidential Semantic-Functional Mapping",
+    category: "Publication",
+    url: "publications/#hesfm",
+    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Transactions on Robotics (T-RO) 2026 SLAM Semantic SLAM Navigation A robot that navigates from a semantic map inherits every silent error of the network that built it. Existing evidential mapping methods summarize this risk as a single classification-derived scalar, and they stop at a labeled map. A planner then cannot tell why a cell is unreliable, or how it may be used. We present HESFM. It separates a structural semantic map from a functional affordance layer, and threads one evidential signal between them, from pixel to plan. This echoes the neuroimaging distinction between structural connectivity (diffusion tensor imaging) and functional connectivity (fMRI). An Evidential Deep Learning (EDL) head replaces the segmentation softmax. It yields a per-pixel Dirichlet in a single forward pass, which gives calibrated class probabilities and a vacuity scalar. We decompose each cell's uncertainty into four physical sources (evidential, coherence, geometric, and temporal). Dempster-Shafer combination recombines them into a vacuity, together with a conflict mass that rises at class boundaries. We measure this decomposition rather than assume it, and the measurement is two-sided. Adding sources raises map accuracy slightly (52.2 -> 52.7 mIoU) while costing the fused vacuity as a detector of wrong labels (28.4 -> 26.9 AUPRC). The evidential source alone remains the better scalar, and the three non-evidential sources are far weaker on their own (11.5 to 13.8 AUPRC), so the decomposition earns its place as diagnosis rather than as a single number. [...]",
+  },
+  {
+    title:
+      "Calibrated Probabilistic Obstruction Reasoning with Vision-Language Models for Grasping in Clutter",
+    category: "Publication",
+    url: "publications/#cpor-grasp",
+    text: "Thanh-Tuan Tran Ngoc-Chien Chu Thanh Nguyen Canh Nak Young Chong Nguyen-Viet Ha Xiem HoangVan IEEE International Conference on Robotics and Automation (ICRA) 2026 Robot learning Manipulation Retrieving a target from clutter requires deciding whether to grasp the target, remove a blocker, or defer. Existing methods typically commit to a single obstruction graph or removal strategy, ignoring uncertainty across alternative scene interpretations. They also rely on miscalibrated vision-language model (VLM) predictions and can produce pairwise obstruction relations that are jointly inconsistent. Moreover, current approximations provide no guarantees about the impact of discarded hypotheses on the final decision. We propose CPOR-Grasp, a calibrated probabilistic obstruction-reasoning framework that propagates uncertainty from pairwise evidence to action decisions. CPOR-Grasp calibrates and fuses VLM, depth, and amodal-mask cues to estimate obstruction probabilities, induces a distribution over valid obstruction graphs, and marginalizes over these graphs to compute the likelihood that the target is accessible or that a given blocker should be removed. To make inference tractable, it retains only the highest-probability graphs and derives a total-variation bound on the discarded probability mass, enabling certified decisions, adaptive stopping, and principled deferral. On synthetic and real UNOBench scenes, CPOR-Grasp outperforms state-of-the-art baselines. Calibration error decreases from 0.1416 to 0.0185 on the Gemini Robotics backbone, while graph truncation matches exact inference on 99.74\\% of decisions using 56 times fewer graphs. In real-world experiments, CPOR-Grasp achieves a 77.8\\% average success rate, surpassing SOTA baselines.",
+  },
+  {
+    title: "Semantic-Aware Autonomous Exploration for UAVs in Unknown Indoor Environments",
+    category: "Publication",
+    url: "publications/#semantic-aware-uav-exploration",
+    text: "Duc-Thien Nguyen Ngoc Minh Do Xiem HoangVan Thanh Nguyen Canh RIVF International Conference on Computing and Communication Technologies (RIVF) 2026 SLAM Semantic SLAM Active SLAM UAVs Navigation Autonomous exploration in unknown environments requires unmanned aerial vehicles (UAVs) to efficiently generate informative trajectories while simultaneously constructing accurate maps. Although many existing exploration methods rely on geometric information, they often lack semantic awareness, resulting in suboptimal exploration efficiency and limited environmental understanding. To address this limitation, this paper proposes a semantic-aware exploration framework that adds semantic information to a roadmap-based exploration strategy. The proposed method builds on the Dynamic Exploration Planner (DEP), which incrementally constructs a Probabilistic Roadmap (PRM), and augments this roadmap with a semantic layer. A semantic reward function is introduced to prioritize regions containing meaningful objects and structures, enabling the UAV to focus on areas with higher information value. Furthermore, the roadmap is continuously updated to support efficient frontier selection and path planning during exploration. The proposed framework is implemented in ROS Noetic and Gazebo using an RGB-D sensor for simultaneous acquisition of geometric and semantic information. Experimental results in multiple simulated environments demonstrate that the proposed approach achieves exploration coverage rates between 90% and 94% while reducing exploration time and travel distance compared with conventional geometry-based exploration methods.",
+  },
+  {
+    title: "Efficient Continuous Semantic Mapping based on Spatio-Temporal Awareness",
+    category: "Publication",
+    url: "publications/#continuous-semantic-mapping",
+    text: "My Le Pham Dinh Trieu Duong Xiem HoangVan Thanh Nguyen Canh IEEE Sensors Letters 2026 SLAM Semantic SLAM Continuous semantic mapping allows autonomous robots to understand both the spatial structure and the semantic content of complex environments. However, most existing methods process the entire space, treat voxels as independent units, and do not keep the semantic labels consistent over time. This leads to high computational cost and reduced robustness in dynamic scenes. This paper proposes a semantic mapping method that brings spatial and temporal relationships into the semantic inference process. The method adjusts the inference range according to the local semantic uncertainty and fuses labels over time to improve map stability and computational efficiency. Experiments on the SemanticKITTI dataset show that the proposed method improves mapping accuracy by about 12% and reaches an mIoU of 54.92%, which is 13.18 percentage points higher than spatial-only mapping. These results show that spatiotemporal reasoning is effective for continuous semantic mapping in autonomous robotic systems.",
+  },
+  {
+    title:
+      "SR-Platform: An Agentic Pipeline for Natural Language-Driven Robot Simulation Environment Synthesis",
+    category: "Publication",
+    url: "publications/#sr-platform",
+    text: "Ben Wei Lim Minh Duc Le Thang Truong Thanh Nguyen Canh arXiv preprint 2026 Agentic robotics Robot learning Simulation Generating robot simulation environments remains a major bottleneck in simulation-based robot learning. Constructing a training-ready MuJoCo scene typically requires expertise in 3D asset modeling, MJCF specification, spatial layout, collision avoidance, and robot-model integration. We present SR-Platform, a production-deployed agentic system that converts free-form natural language descriptions into executable, physically valid MuJoCo environments. SR-Platform decomposes scene synthesis into four stages: an LLM-based orchestrator that converts user intent into a structured scene plan; an asset forge that retrieves cached assets or generates new 3D geometry through LLM-to-CadQuery synthesis; a layout architect that assigns object poses and verifies industrial constraints; and a bridge layer that assembles the final MJCF scene and merges the selected robot model. The system is deployed as a nine-service Docker stack with WebSocket progress streaming, MinIO-backed mesh storage, Qdrant-based semantic asset retrieval, Redis job state, and InfluxDB telemetry. Using 30 days of production telemetry covering 611 successful LLM calls, SR-Platform generates five-object scenes with a median end-to-end latency of approximately 50 s, while cache-accelerated scenes complete in approximately 30-40 s. The asset forge shows an 11.3% first-attempt retry rate with automatic recovery, and cached asset retrieval removes per-object LLM calls for previously generated object types. These results show that agentic scene synthesis can reduce the manual effort required to create diverse robot training environments, enabling users to produce executable MuJoCo scenes from plain English prompts in under one minute.",
+  },
+  {
+    title: "SafeGuard ASF: SR Agentic Humanoid Robot System for Autonomous Industrial Safety",
+    category: "Publication",
+    url: "publications/#safeguard-asf",
+    text: "Thanh Nguyen Canh Thang Tran Viet Thanh Tuan Tran Ben Wei Lim arXiv preprint 2026 Agentic robotics Humanoid robotics Industrial safety The rise of unmanned ``dark factories'' operating without human presence demands autonomous safety systems capable of detecting and responding to multiple hazard types. We present SafeGuard ASF (Agentic Security Fleet), a comprehensive framework deploying humanoid robots for autonomous hazard detection in industrial environments. Our system integrates multi-modal perception (RGB-D imaging), a ReAct-based agentic reasoning framework, and learned locomotion policies on the Unitree G1 humanoid platform. We address three critical hazard scenarios: fire and smoke detection, abnormal temperature monitoring in pipelines, and intruder detection in restricted zones. Our perception pipeline achieves 94.2% mAP for fire or smoke detection with 127ms latency. We train multiple locomotion policies, including dance motion tracking and velocity control, using Unitree RL Lab with PPO, demonstrating stable convergence within 80,000 training iterations. We validate our system in both simulation and real-world environments, demonstrating autonomous patrol, human detection with visual perception, and obstacle avoidance capabilities. The proposed ToolOrchestra action framework enables structured decision-making through perception, reasoning, and actuation tools.",
+  },
+  {
+    title:
+      "Rack-to-Bin Hierarchical Localization and Visual Refinement for Autonomous UAV Warehouse Inspection",
+    category: "Publication",
+    url: "publications/#uav-warehouse-inspection",
+    text: "Van Tong Nguyen Thang Tran Viet Van Bang Nguyen Xiem HoangVan Thanh Nguyen Canh RIVF International Conference on Computing and Communication Technologies (RIVF) 2026 UAVs Navigation Computer vision Autonomous unmanned aerial vehicles (UAVs) provide a flexible solution for inventory inspection in indoor warehouses, where GPS signals are often unavailable and storage racks are arranged in narrow aisles. This paper presents an integrated UAV inspection system based on a fiducial-anchored coarse-to-fine strategy. First, the UAV navigates toward the target rack using a LiDAR-based OctoMap and a collision-aware path planner. After reaching the rack area, a rack-level AprilTag is detected and combined with the known rack geometry to estimate the nominal position of the selected bin. Because small position errors can remain after global navigation, a proportional visual-servoing method uses the QR code position in the camera image to refine the final inspection pose before decoding. The system is evaluated in a custom Gazebo warehouse with narrow aisles. Under Point-LIO localization, the proposed method increases the capture success rate from 10.42% to 86.05% of eligible trials and reduces the mean per-axis capture errors to approximately 2.3 cm. Local visual refinement further reduces the image-space alignment error from 212.67 to 24.34 pixels. These simulation results show improved final viewpoint accuracy for UAV inventory inspection in GPS-denied warehouses.",
+  },
+  {
+    title: "Lightweight Path-Aware Frontier Re-ranking for LiDAR-Based UAV Exploration",
+    category: "Publication",
+    url: "publications/#path-aware-frontier-uav-exploration",
+    text: "Duc Manh Do Thanh Nguyen Canh Ngoc Minh Do Mai Thanh Thai Xiem HoangVan RIVF International Conference on Computing and Communication Technologies (RIVF) 2026 SLAM Active SLAM UAVs Navigation Autonomous 3D exploration with UAVs requires efficient target selection under limited flight time and onboard computation. In conventional Euclidean-distance-based frontier pipelines, geometric distance may poorly represent the actual collision-free travel cost in cluttered environments, leading to inefficient frontier choices. This paper presents a lightweight path-aware frontier re-ranking method for LiDAR-based UAV exploration. The method first retains a small top-N set of promising frontier candidates using a lightweight utility function and then applies time-bounded RRT* planning to estimate their feasible path costs for re-ranking. The path generated for the selected frontier is further reused for navigation to reduce redundant global planning. Experiments in three warehouse-like environments show that the proposed method consistently produces shorter exploration trajectories than conventional frontier baselines, with traveled-distance reductions of up to 14.1%, while reducing exploration time by up to 9.5% in two environments and remaining competitive in the third. The method maintains map detail comparable to the conventional OctoMap-based baseline, demonstrating an effective trade-off between exploration efficiency and mapping quality.",
+  },
+  {
+    title: "Multi-View Reflective Surface Inspection via Semantic-Saliency Cross-Verification",
+    category: "Publication",
+    url: "publications/#multi-view-reflective-inspection",
+    text: "Van-Giang Nguyen Tuan Thanh Tran Xuan-Hieu Phan Xiem HoangVan RIVF International Conference on Computing and Communication Technologies (RIVF) 2026 Computer vision Defect detection Machine vision Reflective smartphone cover glass is challenging to inspect from a single fixed viewpoint because defect visibility varies with viewing geometry and specular reflections. This gives rise to two practical challenges: defects may be weakly observable from certain viewpoints, while the available visual evidence may remain spatially ambiguous. To address these issues, we propose a multi-view inspection framework in which each RGB observation is processed by a shared per-view expert. A vision-language model (VLM) produces class-aware semantic boxes, while a normal-reference reconstruction branch provides class-agnostic saliency. Their spatial agreement is used as supporting evidence to rank semantic proposals without modifying their coordinates or treating saliency as ground truth. The resulting evidence records are combined at product level without cross-view registration. On 282 production-line images, semantic-saliency association improves AP50 from 52.6% to 62.6% by re-ranking fixed semantic proposals. Across 94 products, cross-view evidence recall R_prod@0.5 increases from 75.5% for the best single view to 88.3% using all three views. These results support the complementary roles of semantic-saliency cross-verification and additional optical observations in reflective-surface inspection.",
+  },
+  {
+    title:
+      "Open-World Semantic SLAM: A Survey on Representations, Uncertainty, and Lifelong Adaptation",
+    category: "Publication",
+    url: "publications/#open-world-semantic-slam-survey",
+    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Transactions on Pattern Analysis and Machine Intelligence 2026 SLAM Semantic SLAM Survey Semantic simultaneous localization and mapping (SLAM) still largely assumes a closed set of categories, a static world, and deterministic labels. Four developments each relax one of these assumptions: differentiable scene representations such as neural radiance fields and 3D Gaussian splatting, vision–language foundation models, principled uncertainty quantification, and lifelong mapping. Yet the literature has grown in parallel threads. This survey argues that these threads are interlocking pillars of a single shift toward open-world semantic SLAM. Such SLAM operates with open vocabularies, in non-stationary environments, and with calibrated beliefs over geometry and meaning. We give a unified probabilistic formulation of the problem and organize 81 systems around four pillars: (P1) map representations, (P2) foundation-model grounding, (P3) uncertainty, and (P4) lifelong adaptation. We assess the pillars through 17 explicit claims. A cross-cutting analysis shows how the pillars constrain one another and that no current system addresses all four. We consolidate datasets, metrics, and reported results, and argue that closed-world, single-session benchmarks now limit progress. We close with a reference architecture and seven open problems for open-world semantic SLAM.",
+  },
+  {
     title: "Uncertainty-Guided 2:4 Dynamic Sparse Evidential Learning for Rare-Event Screening",
     category: "Publication",
     url: "publications/#sparse-evidential-rare-event-screening",
@@ -347,18 +583,6 @@ window.siteSearch = [
     category: "Publication",
     url: "publications/#multi-head-evidential-learning",
     text: "K. H. Nguyen Thanh Nguyen Canh Xiem HoangVan Association for the Advancement of Artificial Intelligence (AAAI) 2027 Machine learning Uncertainty",
-  },
-  {
-    title: "ROCC: Reliability-Gated Obstruction Reasoning with Certified DAG for Clutter Grasping",
-    category: "Publication",
-    url: "publications/#rocc",
-    text: "Tuan Thanh Tran Thanh Nguyen Canh Xiem HoangVan Nak Young Chong IEEE International Conference on Robotics and Automation (ICRA) 2027 Robot learning Manipulation",
-  },
-  {
-    title: "From Semantic to Affordances: Hierarchical Evidential Semantic-Functional Mapping",
-    category: "Publication",
-    url: "publications/#hierarchical-evidential-semantic-functional-mapping",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong Preprint 2026 SLAM Semantic SLAM UAVs",
   },
   {
     title:
@@ -376,20 +600,6 @@ window.siteSearch = [
   },
   {
     title:
-      "Uncertainty-Aware Open-Vocabulary Semantic Gaussian Splatting for Robust Mapping in Dynamic Scenes",
-    category: "Publication",
-    url: "publications/#open-vocabulary-semantic-gaussian-splatting",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Gaussian splatting Computer vision",
-  },
-  {
-    title:
-      "HESFM-OV: Hierarchical Evidential Semantic-Functional Mapping with Open Vocabulary for Indoor UAV Navigation",
-    category: "Publication",
-    url: "publications/#hesfm-ov",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Navigation UAVs",
-  },
-  {
-    title:
       "SeLiSLAM: Semantic Lifelong Simultaneous Localization and Mapping for UAVs via Continual Learning, Open-Vocabulary Ephemerality, and Object Re-Identification",
     category: "Publication",
     url: "publications/#selislam",
@@ -397,187 +607,10 @@ window.siteSearch = [
   },
   {
     title:
-      "Open-World Semantic SLAM: A Survey on Representations, Uncertainty, and Lifelong Adaptation",
-    category: "Publication",
-    url: "publications/#open-world-semantic-slam-survey",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Survey Semantic simultaneous localization and mapping (SLAM) still largely assumes a closed set of categories, a static world, and deterministic labels. Four developments each relax one of these assumptions: differentiable scene representations such as neural radiance fields and 3D Gaussian splatting, vision–language foundation models, principled uncertainty quantification, and lifelong mapping. Yet the literature has grown in parallel threads. This survey argues that these threads are interlocking pillars of a single shift toward open-world semantic SLAM. Such SLAM operates with open vocabularies, in non-stationary environments, and with calibrated beliefs over geometry and meaning. We give a unified probabilistic formulation of the problem and organize 81 systems around four pillars: (P1) map representations, (P2) foundation-model grounding, (P3) uncertainty, and (P4) lifelong adaptation. We assess the pillars through 17 explicit claims. A cross-cutting analysis shows how the pillars constrain one another and that no current system addresses all four. We consolidate datasets, metrics, and reported results, and argue that closed-world, single-session benchmarks now limit progress. We close with a reference architecture and seven open problems for open-world semantic SLAM.",
-  },
-  {
-    title: "Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy",
-    category: "Publication",
-    url: "publications/#colongraph",
-    text: "Van Bang Nguyen Duc Manh Do Xiem HoangVan Thanh Nguyen Canh IEEE Transactions on Medical Imaging (TMI) 2026 Gaussian splatting Computer vision",
-  },
-  {
-    title:
-      "MARCO: Mission-Aware Runtime Conflict Resolution for Task-Dependent Multi-Robot Systems",
-    category: "Publication",
-    url: "publications/#marco",
-    text: "Thang Tran Viet Thanh Nguyen Canh Duc Manh Do Phuc Dinh Van Xiem HoangVan Nak Young Chong IEEE Transactions on Automation Science and Engineering (T-ASE) 2026 Navigation Multi-robot",
-  },
-  {
-    title:
-      "USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting",
-    category: "Publication",
-    url: "publications/#usgloc",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Gaussian splatting Computer vision",
-  },
-  {
-    title: "Con-DSO: Learning Short-Horizon Consistency Priors for RGB-D Direct Sparse Odometry",
-    category: "Publication",
-    url: "publications/#con-dso",
-    text: "Haolan Zhang Thanh Nguyen Canh C. Li Z. Gao X. Jiang Nak Young Chong IEEE Transactions on Multimedia 2026 SLAM Computer vision",
-  },
-  {
-    title:
-      "Monocular vSLAM for Colonoscopy: Recent Advances, Benchmarking, and Future Perspectives",
-    category: "Publication",
-    url: "publications/#monocular-vslam-colonoscopy-survey",
-    text: "D. M. Do V. B. Nguyen Thanh Nguyen Canh M. T. Thai Xiem HoangVan Robotics and Autonomous Systems 2026 SLAM Computer vision Survey",
-  },
-  {
-    title: "Path-Aware Frontier Selection for UAV-Based Autonomous 3D Exploration",
-    category: "Publication",
-    url: "publications/#path-aware-frontier-uav-exploration",
-    text: "D. M. Do Thanh Nguyen Canh N. M. Do M. T. Thai Xiem HoangVan International Conference on Control, Automation, Robotics and Vision (ICARCV) 2026 SLAM Active SLAM UAVs Navigation",
-  },
-  {
-    title: "Efficient Continuous Semantic Mapping based on Spatio-Temporal Awareness",
-    category: "Publication",
-    url: "publications/#continuous-semantic-mapping",
-    text: "M. L. Pham D. T. Duong Xiem HoangVan Thanh Nguyen Canh International Conference on Control, Automation, Robotics and Vision (ICARCV) 2026 SLAM Semantic SLAM",
-  },
-  {
-    title: "Semantic-Aware Autonomous Exploration for UAVs in Unknown Indoor Environments",
-    category: "Publication",
-    url: "publications/#semantic-aware-uav-exploration",
-    text: "D.T. Nguyen N. M. Do Xiem HoangVan Thanh Nguyen Canh International Conference on Control, Automation, Robotics and Vision (ICARCV) 2026 SLAM Semantic SLAM UAVs Navigation",
-  },
-  {
-    title: "A Survey on Collaborative SLAM with 3D Gaussian Splatting",
-    category: "Publication",
-    url: "publications/#collaborative-gaussian-splatting-slam-survey",
-    text: "Thanh Nguyen Canh P. N. Xuan H. Nguyen Nak Young Chong Xiem HoangVan Autonomous Robots 2026 SLAM Gaussian splatting Survey",
-  },
-  {
-    title:
       "HELIX: Hierarchical Evidential Loop-closure and Information eXploration for Active Semantic SLAM in GPS-Denied Environments",
     category: "Publication",
     url: "publications/#helix",
     text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Active SLAM UAVs",
-  },
-  {
-    title:
-      "BPDA-GMM: Bayesian Probabilistic Data Association via Gaussian Mixture Models for Semantic SLAM",
-    category: "Publication",
-    url: "publications/#bayesian-probabilistic-data-association",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Antonio Sgorbissa Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Probabilistic learning",
-  },
-  {
-    title:
-      "E2DSR: Edge-Enhanced Representation for Deep Super-Resolution in Machine Vision Applications",
-    category: "Publication",
-    url: "publications/#e2dsr",
-    text: "Xiem HoangVan Long Luong Hai Thanh Nguyen Canh REV Journal on Electronics and Communications 2025 Computer vision Machine vision Super-resolution",
-  },
-  {
-    title:
-      "Semantic Visual Simultaneous Localization and Mapping: A survey on state of the art, challenges, and future directions",
-    category: "Publication",
-    url: "publications/#semantic-visual-slam-survey",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong Robotics and Autonomous Systems 2026 SLAM Semantic SLAM Survey",
-  },
-  {
-    title: "SR-SLAM: Scene reliability-based RGB-D SLAM in diverse environments",
-    category: "Publication",
-    url: "publications/#sr-slam",
-    text: "Haolan Zhang Chenghao Li Thanh Nguyen Canh Lijun Wang Nak Young Chong Robotics and Autonomous Systems 2026 SLAM Computer vision",
-  },
-  {
-    title:
-      "Decoupled Object-Centric Video Understanding for Generating Robotic Manipulation Commands",
-    category: "Publication",
-    url: "publications/#decoupled-object-centric-video-understanding",
-    text: "Thanh Nguyen Canh Tuan Thanh Tran Haolan Zhang Z. Gao Xiem HoangVan Nak Young Chong International Conference on Control, Automation and Systems (ICCAS) 2026 Robot learning Computer vision Manipulation",
-  },
-  {
-    title:
-      "OWaveSync: Constrained Wavefront Optimization for Synchronized Co-Speech Gestures in Humanoid Robots",
-    category: "Publication",
-    url: "publications/#owavesync",
-    text: "Thanh Nguyen Canh Thang Tran Viet G. H. Uong P. V. Dinh T. V. T. Nguyen Xiem HoangVan Nak Young Chong International Conference on Control, Automation and Systems (ICCAS) 2026 Human–robot interaction Humanoid robotics",
-  },
-  {
-    title: "OSDAG: Online Scheduling for Efficient Multi-Robot Collaboration",
-    category: "Publication",
-    url: "publications/#osdag",
-    text: "Thanh Nguyen Canh Thang Tran Viet P. V. Dinh Xiem HoangVan Nak Young Chong International Conference on Control, Automation and Systems (ICCAS) 2026 Robot learning Multi-robot collaboration",
-  },
-  {
-    title:
-      "Hybrid TD3: Overestimation Bias Analysis and Stable Policy Optimization for Hybrid Action Space",
-    category: "Publication",
-    url: "publications/#hybrid-td3",
-    text: "Tuan Thanh Tran Thanh Nguyen Canh Nak Young Chong Xiem HoangVan IEEE International Conference on Automation Science and Engineering (CASE) 2026 Robot learning Reinforcement learning",
-  },
-  {
-    title:
-      "IL-SLAM: Intelligent Line-assisted SLAM Based on Feature Awareness for Dynamic Environments",
-    category: "Publication",
-    url: "publications/#il-slam",
-    text: "Haolan Zhang Thanh Nguyen Canh Chenghao Li Ruidong Yang Yonghoon Ji Nak Young Chong International Conference on Robotic Computing and Communication (RoboticCC) 2025 SLAM Computer vision",
-  },
-  {
-    title:
-      "Development of a Humanoid Robot Prototype and Gesture and Voice-Based Interaction Approach",
-    category: "Publication",
-    url: "publications/#humanoid-gesture-voice-interaction",
-    text: "Thang Tran Viet Phuc Dinh Van Huy Uong Gia Son Tran Duc Thanh Nguyen Canh Xiem HoangVan International Conference on Advances in Information and Communication Technology (RIVF) 2025 Human–robot interaction Humanoid robotics",
-  },
-  {
-    title:
-      "Refined 3D Object Localization with Monocular Camera using Depth Estimation and Geometric Refinement",
-    category: "Publication",
-    url: "publications/#refined-monocular-3d-localization",
-    text: "Thanh Nguyen Canh Quang Minh Trinh Thai-Viet Dang Phan Xuan Tan Xiem HoangVan International Conference on Interactive Collaborative Robotics (ICR) 2025 Computer vision Robot calibration",
-  },
-  {
-    title: "Efficient Human-Robot Interaction via Deep Perception and flexible Motion Planning",
-    category: "Publication",
-    url: "publications/#efficient-human-robot-interaction",
-    text: "Thanh Nguyen Canh Thang Tran Viet Son Tran Duc Huong Nguyen The Trang Huyen Dao Viet-Ha Nguyen Xiem HoangVan International Conference on Interactive Collaborative Robotics (ICR) 2025 Human–robot interaction Navigation Computer vision",
-  },
-  {
-    title: "Adaptive Prior Scene-Object SLAM for Dynamic Environments",
-    category: "Publication",
-    url: "publications/#adaptive-prior-scene-object-slam",
-    text: "Haolan Zhang Thanh Nguyen Canh Chenghao Li Nak Young Chong IEEE International Conference on Real-time Computing and Robotics (RCAR) 2025 SLAM Semantic SLAM",
-  },
-  {
-    title: "Context-aware LLM-based Human-Robot Interaction",
-    category: "Publication",
-    url: "publications/#context-aware-llm-human-robot-interaction",
-    text: "Thanh Nguyen Canh Kien HoangVan Xiem HoangVan International Conference on Intelligent Systems & Networks (ICISN) 2025 Human–robot interaction Robot learning",
-  },
-  {
-    title:
-      "Underwater Image Enhancement for Depth Estimation via Various Image Processing Techniques",
-    category: "Publication",
-    url: "publications/#underwater-image-enhancement",
-    text: "Thanh Nguyen Canh M. DoNgoc T. N. Quang H. B. Thanh Xiem HoangVan International Conference on System Science and Engineering (ICSSE) 2024 Computer vision Image enhancement",
-  },
-  {
-    title: "Fusion LiDAR-Inertial-Encoder data for High-Accuracy SLAM",
-    category: "Publication",
-    url: "publications/#fusion-lidar-inertial-encoder",
-    text: "Manh Do Duc Thanh Nguyen Canh Minh DoNgoc Xiem HoangVan International Conference on Mechatronic, Automobile, and Environment Engineering (ICMAEE) 2024 SLAM Sensor fusion Navigation",
-  },
-  {
-    title:
-      "Machine Learning-Based Malicious Vehicle Detection for Security Threats and Attacks in Vehicle Ad-hoc Network (VANET) Communications",
-    category: "Publication",
-    url: "publications/#malicious-vehicle-detection",
-    text: "Thanh Nguyen Canh Xiem HoangVan IEEE International Conference on Research, Innovation and Vision for the Future (RIVF) 2023 Machine learning Security",
   },
   {
     title: "Blog",

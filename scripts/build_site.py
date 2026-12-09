@@ -63,9 +63,30 @@ def section_heading(title, link="", label="View all"):
     return f'<div class="section-heading"><h2 class="section-title">{esc(title)}</h2>{action}</div>'
 
 
+LINK_SLOTS = [("paper", "Paper"), ("arxiv", "arXiv"), ("code", "Code"), ("website", "Project")]
+HIDDEN_STATUS = {"", "accepted", "published"}
+TYPE_LABEL = {"journal": "Journal", "conference": "Conference", "preprint": "Preprint"}
+GROUPS = [("journal", "Journal articles"), ("conference", "Conference papers"), ("preprint", "Preprints & under review")]
+TOPICS = ["SLAM", "Survey", "Robot learning", "Human–robot interaction", "Navigation", "Computer vision"]
+
+
+def in_review(paper):
+    """Submitted, under review or a preprint. Such papers show no target venue, as on the lab site."""
+    return paper.get("status", "") not in HIDDEN_STATUS or paper["type"] == "preprint"
+
+
+def kind(paper):
+    return "preprint" if in_review(paper) else paper["type"]
+
+
 def resource_links(paper):
-    labels = {"paper": "Paper", "website": "Project", "code": "Code", "arxiv": "arXiv"}
-    return "".join(f'<a class="resource-link" href="{esc(url)}">{labels.get(key, esc(key.title()))} <span aria-hidden="true">↗</span></a>' for key, url in paper["links"].items() if url)
+    """Always the same four slots in the same order; a missing link is a greyed placeholder."""
+    out = ""
+    for key, label in LINK_SLOTS:
+        url = paper["links"].get(key, "")
+        out += (f'<a class="resource-link" href="{esc(url)}">{label} <span aria-hidden="true">↗</span></a>' if url
+                else f'<span class="resource-link is-empty" aria-disabled="true" title="Not available yet">{label}</span>')
+    return out
 
 
 def media_url(path, prefix=""):
@@ -84,9 +105,17 @@ def media(paper, prefix=""):
 
 
 def citation(paper):
-    kind, field = {"journal": ("article", "journal"), "conference": ("inproceedings", "booktitle"), "preprint": ("unpublished", "note")}[paper["type"]]
-    authors = " and ".join(paper["authors"])
-    return f'@{kind}{{{paper["id"]},\n  title = {{{paper["title"]}}},\n  author = {{{authors}}},\n  {field} = {{{paper["venue"]}}},\n  year = {{{paper["year"]}}}\n}}'
+    head = f'title = {{{paper["title"]}}},\n  author = {{{" and ".join(paper["authors"])}}},\n'
+    if in_review(paper):
+        arxiv = paper["links"].get("arxiv", "")
+        status = paper.get("status", "")
+        note = f'  note = {{{"Preprint" if status in ("", "preprint") else "Preprint, " + status}}},\n'
+        eprint = f'  eprint = {{{arxiv.rsplit("/", 1)[-1]}}},\n  archivePrefix = {{arXiv}},\n' if arxiv else ""
+        return f'@misc{{{paper["id"]},\n  {head}{eprint}{note}  year = {{{paper["year"]}}}\n}}'
+    entry, field = {"journal": ("article", "journal"), "conference": ("inproceedings", "booktitle")}[paper["type"]]
+    doi = paper["links"].get("paper", "")
+    doi_line = f'  doi = {{{doi.split("doi.org/", 1)[1]}}},\n' if "doi.org/" in doi else ""
+    return f'@{entry}{{{paper["id"]},\n  {head}  {field} = {{{paper["venue"]}}},\n{doi_line}  year = {{{paper["year"]}}}\n}}'
 
 
 def paper_card(paper, prefix="", compact=False):
@@ -94,7 +123,10 @@ def paper_card(paper, prefix="", compact=False):
     if paper["links"].get("website"):
         title = f'<a href="{esc(paper["links"]["website"])}">{title}</a>'
     authors = ", ".join(f'<strong>{esc(author)}</strong>' if author == PROFILE["name"] else esc(author) for author in paper["authors"])
-    metadata = " · ".join(esc(x) for x in [paper["venue"], str(paper["year"]), paper.get("status", "")] if x)
+    review = in_review(paper)
+    status = paper.get("status", "")
+    pill = f'<span class="status-pill">{esc(status)}</span>' if review and status not in ("", "preprint") else ""
+    metadata = "" if review else f'<p class="publication-meta">{esc(paper["venue"])} · {paper["year"]}</p>'
     details = ""
     if not compact:
         if paper["abstract"]:
@@ -103,11 +135,11 @@ def paper_card(paper, prefix="", compact=False):
     has_media = bool(paper.get("image") or paper.get("video"))
     media_html = f'<div class="publication-media">{media(paper, prefix)}</div>' if has_media else ""
     card_class = "publication-card" + ("" if has_media else " text-only")
-    search_text = " ".join([paper["title"], *paper["authors"], metadata, *paper["topics"], paper["abstract"]])
-    return f'''<article class="{card_class}" id="{esc(paper['id'])}" data-year="{paper['year']}" data-type="{paper['type']}" data-topics="{esc('|'.join(paper['topics']))}" data-search="{esc(search_text)}">
+    search_text = " ".join([paper["title"], *paper["authors"], "" if review else paper["venue"], str(paper["year"]), status, *paper["topics"], paper["abstract"]])
+    return f'''<article class="{card_class}" id="{esc(paper['id'])}" data-year="{paper['year']}" data-type="{kind(paper)}" data-topics="{esc('|'.join(paper['topics']))}" data-search="{esc(search_text)}">
 {media_html}
-<div class="publication-content"><div class="publication-venue"><span class="venue-badge">{esc(paper['type'].title())}</span><span class="publication-year">{paper['year']}</span></div>
-<h4 class="publication-title">{title}</h4><p class="publication-authors">{authors}</p><p class="publication-meta">{metadata}</p><div class="publication-links">{resource_links(paper)}</div>{details}</div></article>'''
+<div class="publication-content"><div class="publication-venue"><span class="venue-badge badge-{kind(paper)}">{TYPE_LABEL[kind(paper)]}</span><span class="publication-year">{paper['year']}</span>{pill}</div>
+<h4 class="publication-title">{title}</h4><p class="publication-authors">{authors}</p>{metadata}<div class="publication-links">{resource_links(paper)}</div>{details}</div></article>'''
 
 
 def format_source(source, target):
@@ -227,17 +259,23 @@ def home():
 
 def publications():
     years = sorted({p["year"] for p in PAPERS}, reverse=True)
-    controls = f'''<div class="publication-toolbar" hidden><form id="publication-filters" role="search"><div class="search-field"><label class="sr-only" for="publication-query">Filter publications</label><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="publication-query" type="search" placeholder="Search title, author, venue or topic…" autocomplete="off"></div><label class="sr-only" for="publication-year">Publication year</label><select id="publication-year" class="filter-select"><option value="all">All years</option>{''.join(f'<option value="{y}">{y}</option>' for y in years)}</select><label class="sr-only" for="publication-type">Publication type</label><select id="publication-type" class="filter-select"><option value="all">All types</option><option value="journal">Journal articles</option><option value="conference">Conference papers</option><option value="preprint">Preprints</option></select></form><div class="filter-row" aria-label="Filter by research topic"><button class="filter-chip" data-topic="all" type="button" aria-pressed="true">All topics</button>{''.join(f'<button class="filter-chip" data-topic="{tag}" type="button" aria-pressed="false">{tag}</button>' for tag in ['SLAM', 'Navigation', 'Robot learning', 'Computer vision'])}</div></div><p id="publication-count" class="results-summary" role="status">{len(PAPERS)} publications · grouped by type and year</p>'''
+    controls = f'''<div class="publication-toolbar" hidden><form id="publication-filters" role="search"><div class="search-field"><label class="sr-only" for="publication-query">Filter publications</label><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="publication-query" type="search" placeholder="Search title, author, venue or topic…" autocomplete="off"></div><label class="sr-only" for="publication-year">Publication year</label><select id="publication-year" class="filter-select"><option value="all">All years</option>{''.join(f'<option value="{y}">{y}</option>' for y in years)}</select><label class="sr-only" for="publication-type">Publication type</label><select id="publication-type" class="filter-select"><option value="all">All types</option><option value="journal">Journal articles</option><option value="conference">Conference papers</option><option value="preprint">Preprints &amp; under review</option></select></form><div class="filter-row" aria-label="Filter by research topic"><button class="filter-chip" data-topic="all" type="button" aria-pressed="true">All topics</button>{''.join(f'<button class="filter-chip" data-topic="{tag}" type="button" aria-pressed="false">{tag}</button>' for tag in TOPICS)}</div></div><p id="publication-count" class="results-summary" role="status">{len(PAPERS)} publications · grouped by type and year</p>'''
     groups = ""
-    for kind, label in [("journal", "Journal articles"), ("conference", "Conference papers"), ("preprint", "Preprints & submitted work")]:
-        subset = [p for p in PAPERS if p["type"] == kind]
+    stats = ""
+    for group, label in GROUPS:
+        subset = [p for p in PAPERS if kind(p) == group]
         if not subset:
             continue
-        groups += f'<section class="publication-group"><h2>{label}</h2>'
+        stats += f'<button class="pub-stat" type="button" data-set-type="{group}"><strong>{len(subset)}</strong><span>{esc(label.lower())}</span></button>'
+        groups += f'<section class="publication-group"><h2>{esc(label)}</h2>'
         for year in sorted({p["year"] for p in subset}, reverse=True):
             groups += f'<div class="year-group"><h3 class="year-label">{year}</h3>' + "".join(paper_card(p, "../") for p in subset if p["year"] == year) + "</div>"
         groups += "</section>"
-    content = heading("Publications", "Articles and conference papers, organized by category and year. Search by title, author, venue or research topic.", "Research output") + controls + groups + '<div id="publication-empty" class="empty-state" hidden><h2>No matching publications</h2><p>Try another keyword or reset the filters.</p><button id="reset-publications" class="resource-link" type="button">Reset filters</button></div>'
+    with_code = sum(1 for p in PAPERS if p["links"].get("code"))
+    stats += f'<div class="pub-stat"><strong>{with_code}</strong><span>with open code</span></div>'
+    content = (heading("Publications", "Journal articles, conference papers and work under review, grouped by type and year. Each entry links its paper, arXiv version, code and project page when they exist.", "Research output")
+               + f'<div class="pub-stats" aria-label="Publication counts">{stats}</div>' + controls + groups)
+    content += '<div id="publication-empty" class="empty-state" hidden><h2>No matching publications</h2><p>Try another keyword or reset the filters.</p><button id="reset-publications" class="resource-link" type="button">Reset filters</button></div>'
     render_page("publications", "Publications", "Search Thanh Nguyen Canh's publications by title, author, venue, year and research topic.", content)
     for p in PAPERS:
         add_search(p["title"], "Publication", f'publications/#{p["id"]}', " ".join([*p["authors"], p["venue"], str(p["year"]), *p["topics"], p["abstract"]]))

@@ -947,6 +947,70 @@ button:focus:not(:focus-visible) {
   font-weight: 400;
   line-height: 1.5;
 }
+.resource-link.is-empty {
+  border-style: dashed;
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: default;
+}
+.resource-link.is-empty:hover {
+  color: var(--muted);
+  border-color: var(--border);
+}
+.venue-badge.badge-preprint {
+  background: var(--muted);
+}
+.status-pill {
+  display: inline-flex;
+  padding: 1px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.pub-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+.pub-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+button.pub-stat {
+  cursor: pointer;
+}
+button.pub-stat:hover,
+.pub-stat[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+.pub-stat strong {
+  color: var(--heading);
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+.pub-stat span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+@media (max-width: 700px) {
+  .pub-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .resource-link:hover {
   text-decoration: none;
   color: var(--accent);

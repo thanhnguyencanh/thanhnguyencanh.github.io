@@ -83,6 +83,7 @@
     const year = document.getElementById("publication-year");
     const type = document.getElementById("publication-type");
     const chips = [...document.querySelectorAll(".filter-chip")];
+    const stats = [...document.querySelectorAll("[data-set-type]")];
     const cards = [...document.querySelectorAll(".publication-card")];
     const count = document.getElementById("publication-count");
     const empty = document.getElementById("publication-empty");
@@ -110,6 +111,9 @@
       empty.hidden = visible !== 0;
       chips.forEach((chip) =>
         chip.setAttribute("aria-pressed", String(chip.dataset.topic === topic)),
+      );
+      stats.forEach((button) =>
+        button.setAttribute("aria-pressed", String(type.value === button.dataset.setType)),
       );
       if (updateUrl) {
         const url = new URL(location.href);
@@ -161,6 +165,13 @@
       applyFilters();
       query.focus();
     });
+    stats.forEach((button) =>
+      button.addEventListener("click", () => {
+        type.value = type.value === button.dataset.setType ? "all" : button.dataset.setType;
+        applyFilters();
+        filters.scrollIntoView({ behavior: "smooth", block: "start" });
+      }),
+    );
     window.addEventListener("popstate", loadFilters);
     loadFilters();
   }
