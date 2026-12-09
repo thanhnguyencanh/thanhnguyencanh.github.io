@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Sync data/publications.json from the PAIRS Lab site (../pairslab.github.io/data/publications.json).
 
-The lab list is the source of truth for every paper it holds (matched by id or title), covering title,
-authors, venue, status, abstract, links and media. Media paths become absolute URLs on pairs-lab.github.io
-with a content fingerprint, so a changed figure is refetched. Papers that exist only here are kept, except
-those in SUPERSEDED, whose newer version is on the lab list. Run it, then scripts/build_site.py.
+The personal list mirrors the lab list, covering title, authors, venue, status, abstract, links and media.
+Add or edit papers on the lab site, never here. Media paths become absolute URLs on pairs-lab.github.io with
+a content fingerprint, so a changed figure is refetched. The CV reference numbers kept here (cv_reference)
+survive a sync, matched by id or title. Run it, then scripts/build_site.py.
 """
 import hashlib
 import json
@@ -16,12 +16,6 @@ LAB_ROOT = ROOT.parent / "pairslab.github.io"
 LAB_URL = "https://pairs-lab.github.io/"
 OUT = ROOT / "data/publications.json"
 
-# personal-only id -> lab id of the newer version of the same work
-SUPERSEDED = {
-    "rocc": "cpor-grasp",
-    "open-vocabulary-semantic-gaussian-splatting": "uags",
-    "hesfm-ov": "hesfm",
-}
 FIELDS = ["id", "title", "authors", "year", "type", "venue", "status", "topics", "abstract", "image", "video", "poster", "links", "cv_reference"]
 LINK_ORDER = ["paper", "arxiv", "code", "website"]
 
@@ -68,13 +62,10 @@ def main():
     by_title = {norm(p["title"]): p for p in mine}
     out = [from_lab(p, by_id.get(p["id"]) or by_title.get(norm(p["title"]))) for p in lab]
     lab_ids, lab_titles = {p["id"] for p in lab}, {norm(p["title"]) for p in lab}
-    kept = [p for p in mine if p["id"] not in lab_ids and norm(p["title"]) not in lab_titles and p["id"] not in SUPERSEDED]
-    out += kept
+    gone = [p["id"] for p in mine if p["id"] not in lab_ids and norm(p["title"]) not in lab_titles]
     OUT.write_text(dump(out), encoding="utf-8")
     json.loads(OUT.read_text(encoding="utf-8"))
-    dropped = [f"{i} (now {SUPERSEDED[i]})" for i in SUPERSEDED if i in by_id]
-    print(f"{len(lab)} papers from the lab list, {len(kept)} kept that exist only here: {', '.join(p['id'] for p in kept) or 'none'}")
-    print(f"Replaced by their newer lab version: {', '.join(dropped) or 'none'}")
+    print(f"{len(out)} papers from the lab list. Removed, not on the lab list: {', '.join(gone) or 'none'}")
 
 
 if __name__ == "__main__":

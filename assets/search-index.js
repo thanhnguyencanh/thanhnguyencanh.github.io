@@ -573,46 +573,6 @@ window.siteSearch = [
     text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Transactions on Pattern Analysis and Machine Intelligence 2026 SLAM Semantic SLAM Survey Semantic simultaneous localization and mapping (SLAM) still largely assumes a closed set of categories, a static world, and deterministic labels. Four developments each relax one of these assumptions: differentiable scene representations such as neural radiance fields and 3D Gaussian splatting, vision–language foundation models, principled uncertainty quantification, and lifelong mapping. Yet the literature has grown in parallel threads. This survey argues that these threads are interlocking pillars of a single shift toward open-world semantic SLAM. Such SLAM operates with open vocabularies, in non-stationary environments, and with calibrated beliefs over geometry and meaning. We give a unified probabilistic formulation of the problem and organize 81 systems around four pillars: (P1) map representations, (P2) foundation-model grounding, (P3) uncertainty, and (P4) lifelong adaptation. We assess the pillars through 17 explicit claims. A cross-cutting analysis shows how the pillars constrain one another and that no current system addresses all four. We consolidate datasets, metrics, and reported results, and argue that closed-world, single-session benchmarks now limit progress. We close with a reference architecture and seven open problems for open-world semantic SLAM.",
   },
   {
-    title: "Uncertainty-Guided 2:4 Dynamic Sparse Evidential Learning for Rare-Event Screening",
-    category: "Publication",
-    url: "publications/#sparse-evidential-rare-event-screening",
-    text: "K. H. Nguyen Thanh Nguyen Canh Xiem HoangVan Association for the Advancement of Artificial Intelligence (AAAI) 2027 Machine learning Uncertainty",
-  },
-  {
-    title: "Multi-head Evidential Deep Learning with Adaptive Prior Weight Fusion",
-    category: "Publication",
-    url: "publications/#multi-head-evidential-learning",
-    text: "K. H. Nguyen Thanh Nguyen Canh Xiem HoangVan Association for the Advancement of Artificial Intelligence (AAAI) 2027 Machine learning Uncertainty",
-  },
-  {
-    title:
-      "Compliance-Aware Reinforcement Learning for Active Semantic SLAM with a Soft Aerial Robot",
-    category: "Publication",
-    url: "publications/#compliance-aware-rl-active-semantic-slam",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Robot learning Reinforcement learning UAVs",
-  },
-  {
-    title:
-      "Contact-Aware Active SLAM with a Soft UAV: Exploiting Compliance for Frontier Goal Selection",
-    category: "Publication",
-    url: "publications/#contact-aware-active-slam",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Active SLAM UAVs",
-  },
-  {
-    title:
-      "SeLiSLAM: Semantic Lifelong Simultaneous Localization and Mapping for UAVs via Continual Learning, Open-Vocabulary Ephemerality, and Object Re-Identification",
-    category: "Publication",
-    url: "publications/#selislam",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Continual learning UAVs",
-  },
-  {
-    title:
-      "HELIX: Hierarchical Evidential Loop-closure and Information eXploration for Active Semantic SLAM in GPS-Denied Environments",
-    category: "Publication",
-    url: "publications/#helix",
-    text: "Thanh Nguyen Canh Haolan Zhang Xiem HoangVan Nak Young Chong IEEE Robotics and Automation Letters (RA-L) 2026 SLAM Semantic SLAM Active SLAM UAVs",
-  },
-  {
     title: "Blog",
     category: "Page",
     url: "blog/",
